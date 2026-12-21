@@ -42,7 +42,7 @@ jobs:
         env:
           SSH_AUTH_SOCK: /tmp/ssh_agent.sock
         run: |
-          git checkout -b "update-lock-$(date -I)"
+          git switch -c "update-lock-$(date -I)"
           nix flake update --commit-lock-file
           echo "commits=$(git log --oneline origin/main..HEAD)" >> "$GITHUB_OUTPUT"
 
